@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For My Shona ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;overflow:hidden;
+ display:flex;align-items:center;justify-content:center;
+ font-family:'Trebuchet MS',sans-serif;
+ background:linear-gradient(135deg,#ff9fbd,#ffc2d8,#f9b4d0,#e8b9e9);
+ color:#9b2457;text-align:center
+}
+.card{
+ width:min(92%,440px);min-height:510px;padding:25px 20px;
+ position:relative;z-index:2;
+ display:flex;align-items:center;justify-content:center;
+ border-radius:30px;background:#ffffff78;
+ border:1px solid white;box-shadow:0 15px 50px #a52a6040;
+ backdrop-filter:blur(12px)
+}
+.page{display:none;width:100%;animation:appear .7s ease}
+.page.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+h1{font-size:28px;color:#c02d69}
+p{font-size:17px;line-height:1.65}
+.big{font-size:65px;display:block;margin:12px}
+.glow{animation:glow 1.4s infinite alternate}
+@keyframes glow{to{text-shadow:0 0 25px #ff2f87}}
+button{
+ border:0;border-radius:30px;padding:13px 24px;margin:8px;
+ font-size:16px;font-weight:bold;color:white;
+ background:linear-gradient(135deg,#ff5d99,#d93678);
+ box-shadow:0 6px 18px #a52a6040;cursor:pointer
+}
+button:active{transform:scale(.94)}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1}
+.snowflake{position:absolute;top:-25px;color:white;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.envelope{
+ width:190px;height:125px;margin:35px auto;
+ background:#ff679e;position:relative;border-radius:8px;
+ cursor:pointer;box-shadow:0 8px 20px #a92d6044
+}
+.envelope:before{
+ content:"";position:absolute;top:0;left:0;
+ border-left:95px solid transparent;
+ border-right:95px solid transparent;
+ border-top:75px solid #ff9cbd;
+ transform-origin:top;transition:transform .8s;z-index:3
+}
+.envelope.open:before{transform:rotateX(180deg)}
+.letter{
+ position:absolute;left:15px;right:15px;top:12px;height:95px;
+ background:white;border-radius:5px;
+ display:flex;align-items:center;justify-content:center;
+ font-size:28px;transition:transform .8s
+}
+.envelope.open .letter{transform:translateY(-65px)}
+.cat{display:inline-block;animation:dance .55s infinite alternate}
+@keyframes dance{to{transform:rotate(13deg) translateY(-12px)}}
+.float{
+ position:fixed;bottom:-60px;z-index:10;
+ pointer-events:none;animation:rain 4s linear forwards
+}
+@keyframes rain{to{transform:translateY(-115vh) rotate(360deg);opacity:0}}
+#noScreen{
+ display:none;position:fixed;inset:0;z-index:20;
+ align-items:center;justify-content:center;background:#f8b7d0
+}
+.noCard{
+ width:min(90%,400px);padding:30px 20px;
+ background:#ffffffd9;border-radius:28px
+}
+</style>
+</head>
+<body>
+<div id="snow"></div>
+
+<div class="card">
+
+<section class="page active" id="p0">
+ <span class="big">🎄</span>
+ <h1 class="glow">Merry Christmas!</h1>
+ <h2>For My Shona ❤️</h2>
+ <p>I made something special just for you...</p>
+ <div class="envelope" id="env" onclick="openEnvelope()">
+  <div class="letter">💌</div>
+ </div>
+ <button onclick="next(1)">Open My Surprise 💗</button>
+</section>
+
+<section class="page" id="p1">
+ <span class="big cat">🐱</span>
+ <h1>Hiiiii My Shona!</h1>
+ <p>This little cat came just to make you smile. 🥹</p>
+ <p>Are you ready for something special?</p>
+ <button onclick="next(2)">Yes, Show Me ❤️</button>
+</section>
+
+<section class="page" id="p2">
+ <span class="big">💗</span>
+ <h1>Some Questions For You!</h1>
+ <p>Answer honestly, my Shona. 🥺</p>
+ <button onclick="next(20)">Let's Start ❤️</button>
+</section>
+
+<section class="page" id="p20">
+ <span class="big">😘</span>
+ <h1>Question 1</h1>
+ <p>Do you love me?</p>
+ <button onclick="next(21)">Yes, a lot! ❤️</button>
+</section>
+
+<section class="page" id="p21">
+ <span class="big">🥰</span>
+ <h1>Question 2</h1>
+ <p>How much do you love me?</p>
+ <button onclick="next(22)">More than you know! 💕</button>
+</section>
+
+<section class="page" id="p22">
+ <span class="big">😊</span>
+ <h1>Question 3</h1>
+ <p>Do I make you smile?</p>
+ <button onclick="next(23)">Always! 💗</button>
+</section>
+
+<section class="page" id="p23">
+ <span class="big">🌹</span>
+ <h1>Question 4</h1>
+ <p>Am I special to you?</p>
+ <button onclick="next(24)">Of course! ❤️</button>
+</section>
+
+<section class="page" id="p24">
+ <span class="big">💞</span>
+ <h1>Question 5</h1>
+ <p>Will you make more beautiful memories with me?</p>
+ <button onclick="next(3)">Yes, Forever! 🥹</button>
+</section>
+
+<section class="page" id="p3">
+ <span class="big">🌹</span>
+ <h1>Something From My Heart</h1>
+ <p>You are my favourite notification, my sweetest thought and a beautiful part of my everyday life.</p>
+ <p>I hope I can keep making you smile. ❤️</p>
+ <button onclick="next(4)">Next Surprise 💌</button>
+</section>
+
+<section class="page" id="p4">
+ <span class="big">⏳</span>
+ <h1>Our Little Journey</h1>
+ <p>Every moment has a memory of its own...</p>
+ <h2>3 Month 15 Din</h2>
+ <h2>7 Ghanta 47 Min 12 Sec</h2>
+ <p>And many more memories are waiting for us. 💗</p>
+ <button onclick="next(5)">Next ❤️</button>
+</section>
+
+<section class="page" id="p5">
+ <span class="big">💖</span>
+ <h1>One Important Report!</h1>
+ <p>My happiness level when I talk to you is...</p>
+ <h1 class="glow">94.6% 😂❤️</h1>
+ <p>The remaining 5.4% is waiting for your attention! 🥺</p>
+ <button onclick="next(6)">Final Question 💍</button>
+</section>
+
+<section class="page" id="p6">
+ <span class="big">💍</span>
+ <h1 class="glow">Will You Become Mrs. Arora?</h1>
+ <p>So, my Shona... what's your answer? 🥹</p>
+ <button onclick="yes()">YES 😍❤️</button>
+ <button onclick="no()">NO 🙈</button>
+</section>
+
+<section class="page" id="p7">
+ <span class="big">🥹❤️</span>
+ <h1 class="glow">I LOVE YOU!</h1>
+ <h2>You Made My Christmas Special!</h2>
+ <p>Sending you unlimited kisses...</p>
+ <div class="big">😘💋😘💋</div>
+ <h2>Merry Christmas, My Shona! 🎄</h2>
+</section>
+
+</div>
+
+<div id="noScreen">
+ <div class="noCard">
+  <div class="big cat">😿</div>
+  <h1>Oyeeee! 🥺</h1>
+  <h2>Please na jaanu!</h2>
+  <p>Don't break this little heart. 💔</p>
+  <button onclick="tryAgain()">Okay, Try Again 💗</button>
+ </div>
+</div>
+
+<script>
+let current=0,audioCtx=null,musicStarted=false;
+
+function next(n){
+ document.getElementById("p"+current).classList.remove("active");
+ current=n;
+ document.getElementById("p"+current).classList.add("active");
+ startMusic();
+}
+function openEnvelope(){
+ document.getElementById("env").classList.add("open");
+ startMusic();
+}
+function yes(){
+ next(7);
+ for(let round=0;round<5;round++){
+  for(let i=0;i<60;i++){
+   setTimeout(()=>{
+    let e=document.createElement("span");
+    e.className="float";
+    e.textContent=["💋","😘","💕","💗","💖","❤️","💞","🥰"][Math.floor(Math.random()*8)];
+    e.style.left=Math.random()*100+"vw";
+    e.style.fontSize=(20+Math.random()*28)+"px";
+    e.style.animationDuration=(3+Math.random()*3)+"s";
+    document.body.appendChild(e);
+    setTimeout(()=>e.remove(),6500);
+   },round*1100+i*35);
+  }
+ }
+}
+function no(){
+ document.getElementById("noScreen").style.display="flex";
+ playCry();
+}
+function tryAgain(){
+ document.getElementById("noScreen").style.display="none";
+}
+for(let i=0;i<75;i++){
+ let s=document.createElement("span");
+ s.className="snowflake";s.textContent="❄️";
+ s.style.left=Math.random()*100+"vw";
+ s.style.fontSize=(10+Math.random()*18)+"px";
+ s.style.opacity=.3+Math.random()*.7;
+ s.style.animationDuration=(5+Math.random()*8)+"s";
+ s.style.animationDelay=(-Math.random()*10)+"s";
+ document.getElementById("snow").appendChild(s);
+}
+function startMusic(){
+ if(musicStarted)return;
+ try{
+  audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+  musicStarted=true;
+  let notes=[523,659,784,659,587,698,880,784,659,587,523,392,523,659,784,880,784,698,659,587,523,587,659,698,784,659,587,523,392,523];
+  function melody(){
+   notes.forEach((f,i)=>{
+    let osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+    osc.type="sine";osc.frequency.value=f;
+    let t=audioCtx.currentTime+i*.28;
+    gain.gain.setValueAtTime(.0001,t);
+    gain.gain.exponentialRampToValueAtTime(.025,t+.04);
+    gain.gain.exponentialRampToValueAtTime(.0001,t+.24);
+    osc.connect(gain);gain.connect(audioCtx.destination);
+    osc.start(t);osc.stop(t+.26);
+   });
+   setTimeout(melody,notes.length*280);
+  }
+  melody();
+ }catch(e){}
+}
+function playCry(){
+ try{
+  if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==="suspended")audioCtx.resume();
+  let osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+  osc.type="sine";
+  osc.frequency.setValueAtTime(650,audioCtx.currentTime);
+  osc.frequency.linearRampToValueAtTime(380,audioCtx.currentTime+1.1);
+  gain.gain.setValueAtTime(.0001,audioCtx.currentTime);
+  gain.gain.linearRampToValueAtTime(.12,audioCtx.currentTime+.2);
+  gain.gain.linearRampToValueAtTime(.0001,audioCtx.currentTime+1.3);
+  osc.connect(gain);gain.connect(audioCtx.destination);
+  osc.start();osc.stop(audioCtx.currentTime+1.4);
+ }catch(e){}
+}
+</script>
+</body>
+</html>
